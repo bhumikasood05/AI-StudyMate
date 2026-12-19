@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+  --color-ink: #171732;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-canvas: #f5f4fb;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.05) 0px, transparent 45%);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background: #0c0e1a;
+  color: #f1f5f9;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(139, 92, 246, 0.1) 0px, transparent 45%);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+/* Hero mesh */
+.hero-mesh {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.25) 0%, transparent 40%),
+    linear-gradient(135deg, #4f46e5 0%, #6d28d9 52%, #2563eb 100%);
+}
+.dark .hero-mesh {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 12% 90%, rgba(56, 189, 248, 0.2) 0%, transparent 42%),
+    linear-gradient(135deg, #312e81 0%, #4c1d95 55%, #1e3a8a 100%);
+}
+
+/* Flashcard 3D flip */
+.flip-scene { perspective: 1500px; }
+.flip-card { transition: transform 0.55s cubic-bezier(.22,.8,.22,1); transform-style: preserve-3d; }
+.flip-card.is-flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Rendered markdown from the learning companion */
+.prose-study h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: .75rem; }
+.prose-study p { margin: .6rem 0; line-height: 1.75; }
+.prose-study ul { list-style: disc; padding-left: 1.3rem; margin: .6rem 0; }
+.prose-study ol { list-style: decimal; padding-left: 1.3rem; margin: .6rem 0; }
+.prose-study li { margin: .45rem 0; line-height: 1.7; }
+.prose-study strong { font-weight: 700; color: var(--color-brand-700); }
+.dark .prose-study strong { color: #a5b4fc; }
+
+/* Animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up .38s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+.toast-in { animation: toast-in .26s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.pop-in { animation: pop-in .22s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(226,232,240,.7) 25%, rgba(241,245,249,.95) 50%, rgba(226,232,240,.7) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, rgba(30,41,59,.7) 25%, rgba(51,65,85,.7) 50%, rgba(30,41,59,.7) 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.float-slow { animation: float-slow 3.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card, .fade-up, .toast-in, .pop-in, .skeleton, .float-slow {
+    transition: none;
+    animation: none;
+  }
+}
