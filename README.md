@@ -1,7 +1,38 @@
+<div align="center">
+
+<img src="docs/cover.png" width="100%" alt="AI-StudyMate — RAG Document Q&A and Learning Companion"/>
+
+<br/>
+
+<p>
+  <a href="https://github.com/bhumikasood05/AI-StudyMate/actions/workflows/ci.yml"><img src="https://github.com/bhumikasood05/AI-StudyMate/actions/workflows/ci.yml/badge.svg" alt="CI Status"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1E293B?style=flat-square" alt="MIT License"/></a>
+  <img src="https://img.shields.io/badge/Demo_Mode-Offline_Ready-0F172A?style=flat-square&color=8B5CF6" alt="Offline Demo Mode"/>
+</p>
+
+</div>
+
 # AI StudyMate: Document Q&A + Learning Companion
 
 An AI-powered study assistant. Upload your own PDF notes or textbooks, then ask questions (with page citations),
 get simple explanations, take auto-generated quizzes, revise with flashcards and track your progress.
+
+## Problem Statement
+
+Students studying from dense lecture PDFs often lose time searching for specific definitions or verifying whether an AI chatbot actually pulled its answer from their syllabus. **AI-StudyMate** grounds every answer, quiz question, and flashcard directly in the uploaded document with page-level citations and strict relevance checks.
+
+## System Architecture
+
+```mermaid
+graph LR
+    UI["React 19 + TypeScript\n(Vite 7 · Tailwind v4)"] -->|REST JSON| API["FastAPI Backend"]
+    API --> DB[("SQLite via SQLAlchemy")]
+    API --> PDF["pypdf Extractor\n(optional PyMuPDF)"]
+    PDF --> Chunk["Sentence-Aware Chunker"]
+    Chunk --> Search["NumPy Cosine Search\n(optional FAISS)"]
+    Search --> Gate["Relevance & Grounding Checks"]
+    Gate --> Gen["Offline Extractive Mock\nOR Gemini / Groq LLM"]
+```
 
 Built for the **DevNest Gen AI Internship**.
 
