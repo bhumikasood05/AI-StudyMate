@@ -21,7 +21,7 @@ Built for the **DevNest Gen AI Internship**.
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, Recharts
 - **Backend:** Python, FastAPI, SQLAlchemy, SQLite
 - **AI / RAG:** pypdf (pure Python; optional PyMuPDF), exact NumPy search (optional FAISS), sentence-transformers (optional), Gemini or Groq (optional)
-- **Tests:** pytest (50 tests)
+- **Tests:** pytest (`backend/tests/`, 44 test functions including parametrized cases)
 
 ## Quick start (Windows)
 
@@ -87,10 +87,10 @@ AI-StudyMate/
 │   │   ├── models.py            Database tables
 │   │   ├── routers/             REST endpoints
 │   │   └── services/
-│   │       ├── pdf_processor.py PyMuPDF extraction
+│   │       ├── pdf_processor.py pypdf extraction (optional PyMuPDF)
 │   │       ├── chunker.py       Sentence-aware chunking
-│   │       ├── embeddings.py    Sentence-Transformers / hashing
-│   │       ├── vector_store.py  FAISS search
+│   │       ├── embeddings.py    Hashing fallback (optional Sentence-Transformers)
+│   │       ├── vector_store.py  Exact NumPy cosine search (optional FAISS)
 │   │       ├── rag.py           Grounded Q&A + citations
 │   │       ├── generation.py    Mock + LLM generators
 │   │       ├── study.py         Learning tools, quizzes, flashcards
@@ -124,3 +124,14 @@ register it in `get_generator()` in `generation.py`. No other code changes.
 - **`faiss-cpu` or `pymupdf` fails to install or load:** Both are optional. The app automatically falls back to exact NumPy search and pure-Python `pypdf`.
 - **"Cannot reach the server":** make sure the backend is running on port 8000 (`http://127.0.0.1:8000/api/health`).
 - **"No readable text was found":** the PDF is probably a scan. Use a PDF with selectable text.
+
+## Limitations & Future Improvements
+
+- Scanned/image-only PDFs are not OCR-parsed.
+- Default offline embeddings use deterministic hashing rather than a dense neural model unless `sentence-transformers` is installed.
+- Demo mode is extractive (grounded directly in source sentences) and less fluent than Gemini/Groq mode.
+- Adding UI screenshots, live deployment, and browser end-to-end checks are planned next steps.
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
